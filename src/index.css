@@ -1,0 +1,534 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  html {
+    font-family: "Vazirmatn Variable", "Vazirmatn", system-ui, -apple-system, sans-serif;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: pan-y;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-feature-settings: "ss01";
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+}
+
+.overflow-x-auto,
+.katex-display {
+  touch-action: pan-x pan-y;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean A4 staging styles used when generating downloadable PDF files */
+.pdf-export-stage {
+  font-family: "Vazirmatn Variable", "Vazirmatn", system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: #0f172a;
+  direction: rtl;
+}
+
+.pdf-export-stage .katex {
+  color: #0f172a !important;
+  font-feature-settings: normal !important;
+}
+
+.pdf-export-stage .katex-display {
+  overflow: visible !important;
+  margin: 0.95rem 0 !important;
+  padding: 0.55rem 0.35rem !important;
+}
+
+.pdf-export-stage .katex-display > .katex {
+  font-size: 1.06em !important;
+}
+
+.note-diagram-svg svg {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  direction: ltr;
+}
+
+/* Keep math equations LTR with authentic TeX typography inside RTL Persian prose */
+.katex,
+.katex-display {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-feature-settings: normal;
+}
+
+.katex {
+  font-size: 1.08em;
+  margin-inline: 0.24em;
+  text-rendering: auto;
+}
+
+.katex * {
+  font-feature-settings: normal;
+  box-sizing: content-box;
+}
+
+/* Keep inline equations atomic on natural text baseline so fractions & vectors stay crisp */
+.katex:not(.katex-display .katex) {
+  display: inline-block;
+  vertical-align: baseline;
+  white-space: nowrap;
+  padding-block: 0.08em;
+}
+
+.katex .text,
+.katex .mord.text {
+  font-family: "Vazirmatn Variable", "Vazirmatn", "KaTeX_Main", sans-serif;
+  unicode-bidi: plaintext;
+}
+
+/* Protect KaTeX fraction bars and vector arrow SVGs from Tailwind Preflight */
+.katex .mfrac .frac-line {
+  border-bottom-style: solid !important;
+  border-bottom-color: currentColor !important;
+  min-height: 1px;
+  display: inline-block;
+  width: 100%;
+}
+
+.katex .sqrt > .root + .vlist-t {
+  border-bottom-style: solid;
+}
+
+.katex .accent > .vlist-t {
+  text-align: center;
+}
+
+.katex .accent .accent-body {
+  position: relative;
+}
+
+.katex .accent .accent-body:not(.accent-full) {
+  width: 0;
+}
+
+.katex .overlay {
+  display: block;
+}
+
+.katex svg {
+  fill: currentColor;
+  stroke: currentColor;
+  display: block;
+  height: inherit;
+  position: absolute;
+  width: 100%;
+}
+
+.katex svg path {
+  stroke: none;
+}
+
+.katex-display {
+  display: block;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.9rem 0.5rem;
+  margin: 1.25rem 0;
+  max-width: 100%;
+}
+
+.katex-display > .katex {
+  display: inline-block;
+  margin-inline: 0;
+  font-size: 1.16em;
+  white-space: nowrap;
+}
+
+/* Grand, spacious high-contrast styling inside the Live Blackboard */
+.blackboard-math .academic-prose,
+.blackboard-math .academic-prose-inline {
+  color: #f8fafc;
+  line-height: 2.15;
+}
+
+.blackboard-math .katex {
+  color: #f8fafc;
+}
+
+.blackboard-math .katex-display {
+  background-color: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 0.85rem;
+  padding: 1.25rem 1.5rem;
+  margin: 0.95rem 0;
+}
+
+.blackboard-math .katex-display > .katex {
+  font-size: 1.24em;
+}
+
+/* Open, spacious academic prose */
+.academic-prose {
+  line-height: 2.2;
+  color: #1e293b;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.academic-prose-inline {
+  line-height: 2.3;
+  display: inline;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.academic-prose-inline .katex-display {
+  display: inline-block;
+  margin: 0 0.2em;
+  padding: 0;
+  text-align: inherit;
+  vertical-align: middle;
+}
+
+.academic-prose h1,
+.academic-prose h2,
+.academic-prose h3 {
+  color: #0f172a;
+  font-weight: 700;
+  margin-top: 1.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.academic-prose p {
+  margin-bottom: 1.1rem;
+}
+
+.academic-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.academic-prose ul,
+.academic-prose ol {
+  padding-inline-start: 1.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.academic-prose ul {
+  list-style-type: disc;
+}
+
+.academic-prose ol {
+  list-style-type: decimal;
+}
+
+.academic-prose li {
+  margin-bottom: 0.55rem;
+}
+
+.academic-prose pre,
+.academic-prose code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.academic-prose pre {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 1rem 1.25rem;
+  border-radius: 0.65rem;
+  overflow-x: auto;
+  margin: 1.15rem 0;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.academic-prose :not(pre) > code,
+.academic-prose-inline code {
+  background: #f1f5f9;
+  color: #0f4c81;
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.875em;
+}
+
+.academic-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.92rem;
+}
+
+.academic-prose th,
+.academic-prose td {
+  border: 1px solid #e2e8f0;
+  padding: 0.65rem 0.9rem;
+  text-align: right;
+}
+
+.academic-prose th {
+  background-color: #f1f5f9;
+  font-weight: 600;
+}
+
+/* Clean A4 PDF Print Export Styling */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    height: auto !important;
+    overflow: visible !important;
+    font-size: 10.5pt;
+    line-height: 1.9;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-layout-reset {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .katex-display {
+    overflow: visible !important;
+    margin: 0.85rem 0 !important;
+    padding: 0.45rem 0.25rem !important;
+  }
+
+  .katex-display > .katex {
+    font-size: 1em !important;
+  }
+
+  .print-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* ============================================================================
+   Study Dark Mode (حالت شب ویژه مطالعه) — Eye-friendly academic night palette
+   Explicitly excludes .pdf-export-stage so exported A4 PDFs stay crisp white.
+   ============================================================================ */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-\[\#F8FAFC\] {
+  background-color: #0b1120 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-white,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-white\/95 {
+  background-color: #111827 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-slate-50,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-slate-50\/50,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-slate-50\/40 {
+  background-color: #162033 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).hover\:bg-slate-50:hover,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).hover\:bg-slate-100:hover,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).hover\:bg-slate-200:hover {
+  background-color: #243247 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).border-slate-200,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).border-slate-200\/80,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).border-slate-300 {
+  border-color: #293548 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).border-slate-100 {
+  border-color: #1e293b !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-slate-900 {
+  color: #f1f5f9 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-slate-800 {
+  color: #e2e8f0 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-\[\#0F4C81\] {
+  color: #60a5fa !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-\[\#0F4C81\]\/6,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-\[\#0F4C81\]\/8,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-\[\#0F4C81\]\/10 {
+  background-color: rgba(56, 189, 248, 0.14) !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-sky-50,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-blue-50 {
+  background-color: rgba(14, 165, 233, 0.14) !important;
+  border-color: rgba(56, 189, 248, 0.3) !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-emerald-50,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-emerald-50\/60,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-emerald-50\/80 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.3) !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-emerald-800,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-emerald-900,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-emerald-700 {
+  color: #6ee7b7 !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-amber-50,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-amber-50\/70 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(251, 191, 36, 0.3) !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-amber-800,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-amber-900,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-amber-950,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-amber-700 {
+  color: #fcd34d !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-rose-50,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-rose-50\/80,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).bg-red-50 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+  border-color: rgba(251, 113, 133, 0.32) !important;
+}
+
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-rose-800,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-rose-900,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-rose-700,
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *).text-red-700 {
+  color: #fda4af !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.dark .academic-prose :not(pre) > code,
+html.dark .academic-prose-inline code {
+  background: #1e293b !important;
+  color: #7dd3fc !important;
+}
+
+html.dark .academic-prose th {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .academic-prose th,
+html.dark .academic-prose td {
+  border-color: #334155 !important;
+}
+
+/* Crisp luminous math readability in Study Dark Mode */
+html.dark :not(.pdf-export-stage):not(.pdf-export-stage *) .katex {
+  color: #f8fafc;
+}
+
+html.dark .pdf-export-stage,
+html.dark .pdf-export-stage * {
+  color-scheme: light;
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "دانش‌یار — سامانه هوشمند دانشجویان",
+  "description": "دستیار هوش مصنوعی تخصصی دانشجویان شامل آزمون‌ساز، خلاصه‌ساز، جزوه‌ساز با خروجی PDF، حل گام‌به‌گام مسائل و استودیوی تدریس پادکست‌محور با ورودی عکس و ویس.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>دانش‌یار — سامانه هوشمند دانشجویان</title>
+    <meta
+      name="description"
+      content="دستیار هوش مصنوعی تخصصی دانشجویان شامل آزمون‌ساز، خلاصه‌ساز، جزوه‌ساز با خروجی PDF، حل گام‌به‌گام مسائل و استودیوی تدریس پادکست‌محور با ورودی عکس و ویس."
+    />
+    <meta property="og:title" content="دانش‌یار — سامانه هوشمند دانشجویان" />
+    <meta
+      property="og:description"
+      content="دستیار هوش مصنوعی تخصصی دانشجویان شامل آزمون‌ساز، خلاصه‌ساز، جزوه‌ساز با خروجی PDF، حل گام‌به‌گام مسائل و استودیوی تدریس پادکست‌محور."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0F4C81" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="دانش‌یار" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      try {
+        if (localStorage.getItem("daneshyar_theme_v1") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-[#0F4C81]/15 selection:text-[#0F4C81]">
+    <div id="root">
+      <div
+        id="daneshyar-boot-shell"
+        style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Tahoma,sans-serif;direction:rtl;background:#F8FAFC;color:#0F172A;"
+      >
+        <div style="text-align:center;max-width:340px;">
+          <div style="width:44px;height:44px;margin:0 auto 14px;border-radius:12px;background:#0F4C81;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;">د</div>
+          <p id="daneshyar-boot-title" style="margin:0 0 6px;font-size:15px;font-weight:700;color:#0F172A;">در حال بارگذاری دانش‌یار...</p>
+          <p id="daneshyar-boot-sub" style="margin:0;font-size:12px;color:#64748B;">لطفاً چند لحظه صبر کنید</p>
+          <div id="daneshyar-boot-actions" style="display:none;margin-top:16px;">
+            <button
+              id="daneshyar-hard-reset-btn"
+              type="button"
+              style="padding:10px 18px;border:none;border-radius:10px;background:#0F4C81;color:#fff;font-size:13px;font-weight:600;cursor:pointer;"
+            >
+              پاک‌سازی کش و باز کردن مجدد برنامه
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var RECOVERY_KEY = "daneshyar_boot_recovery_v1";
+        function purgeCachesAndReload() {
+          var tasks = [];
+          try {
+            if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations) {
+              tasks.push(
+                navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  return Promise.all(
+                    regs.map(function (r) {
+                      return r.unregister().catch(function () {});
+                    })
+                  );
+                })
+              );
+            }
+          } catch (e) {}
+          try {
+            if (window.caches && caches.keys) {
+              tasks.push(
+                caches.keys().then(function (keys) {
+                  return Promise.all(
+                    keys.map(function (k) {
+                      return caches.delete(k).catch(function () {});
+                    })
+                  );
+                })
+              );
+            }
+          } catch (e) {}
+          Promise.all(tasks).finally(function () {
+            var sep = window.location.search ? "&" : "?";
+            window.location.replace(
+              window.location.pathname + window.location.search + sep + "_r=" + Date.now()
+            );
+          });
+        }
+
+        function showManualRecovery() {
+          var title = document.getElementById("daneshyar-boot-title");
+          var sub = document.getElementById("daneshyar-boot-sub");
+          var actions = document.getElementById("daneshyar-boot-actions");
+          var btn = document.getElementById("daneshyar-hard-reset-btn");
+          if (title) title.textContent = "مشکل در بارگذاری نسخه ذخیره‌شده برنامه";
+          if (sub) sub.textContent = "برای دریافت نسخه جدید و باز شدن برنامه، دکمه زیر را بزنید.";
+          if (actions) actions.style.display = "block";
+          if (btn) btn.onclick = purgeCachesAndReload;
+        }
+
+        function attemptAutoRecovery() {
+          if (window.__DANESHYAR_MOUNTED__) return;
+          var alreadyTried = false;
+          try {
+            var ts = Number(sessionStorage.getItem(RECOVERY_KEY) || "0");
+            alreadyTried = ts > 0 && Date.now() - ts < 45000;
+            if (!alreadyTried) {
+              sessionStorage.setItem(RECOVERY_KEY, String(Date.now()));
+            }
+          } catch (e) {}
+          if (!alreadyTried) {
+            purgeCachesAndReload();
+          } else {
+            showManualRecovery();
+          }
+        }
+
+        window.addEventListener("vite:preloadError", function (event) {
+          event.preventDefault();
+          attemptAutoRecovery();
+        });
+
+        window.addEventListener("error", function () {
+          if (!window.__DANESHYAR_MOUNTED__) {
+            window.setTimeout(function () {
+              if (!window.__DANESHYAR_MOUNTED__) {
+                showManualRecovery();
+              }
+            }, 3000);
+          }
+        });
+
+        window.setTimeout(function () {
+          if (!window.__DANESHYAR_MOUNTED__) {
+            showManualRecovery();
+          }
+        }, 25000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
