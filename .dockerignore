@@ -1,0 +1,8 @@
+node_modules
+dist
+dev-dist
+.git
+.env
+.env.local
+.aistudio
+public/assets/aistudio

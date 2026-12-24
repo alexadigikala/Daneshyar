@@ -1,0 +1,51 @@
+name: Sync to Hugging Face Space
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare clean Hugging Face Space snapshot
+        run: |
+          rm -rf public/assets/aistudio .aistudio
+          cat << 'EOF' > README.md
+          ---
+          title: DaneshYar
+          emoji: 🎓
+          colorFrom: blue
+          colorTo: indigo
+          sdk: docker
+          app_port: 7860
+          pinned: false
+          ---
+
+          # دانش‌یار — سامانه هوشمند دانشجویان
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan hf-deploy
+          git add -A
+          git commit -m "Deploy DaneshYar to Hugging Face Spaces"
+
+      - name: Push to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ secrets.HF_SPACE }}
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_SPACE" ]; then
+            echo "Please add HF_TOKEN and HF_SPACE in GitHub repository Secrets first."
+            exit 1
+          fi
+          CLEAN_SPACE=$(echo "$HF_SPACE" | sed -E 's#^https?://huggingface\.co/spaces/##; s#^/+##; s#/+$##; s/[[:space:]]//g')
+          git push --force "https://user:${HF_TOKEN}@huggingface.co/spaces/${CLEAN_SPACE}" hf-deploy:main

@@ -6,6 +6,7 @@ import path from "path";
 import zlib from "zlib";
 import { fileURLToPath } from "url";
 import { GoogleGenAI, Type, ThinkingLevel } from "@google/genai";
+import { registerTelegramBotRoutes } from "./telegramBot.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -710,9 +711,8 @@ async function withJsonKeepAlive(
   }
 }
 
-async function startServer() {
+export function createApiApp(): express.Express {
   const app = express();
-  const httpServer = http.createServer(app);
   app.use(express.json({ limit: "45mb" }));
 
   // Lightweight gzip compression for JSON API payloads > 1.5KB (reduces mobile transfer ~70%)
@@ -5041,6 +5041,25 @@ ${customInstruction.trim() ? `\nدستور ویژه دانشجو برای باز
     next();
   });
 
+  app.get("/api/health", (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.json({ ok: true });
+  });
+
+  // Telegram Bot & University Group Chat Webhook + Setup
+  registerTelegramBotRoutes(app, {
+    getAiClient,
+    generateWithFallback,
+    defaultModel: DEFAULT_TEXT_MODEL,
+  });
+
+  return app;
+}
+
+async function startServer() {
+  const app = createApiApp();
+  const httpServer = http.createServer(app);
+
   // Self-healing kill-switch for any phone that previously installed /dev-sw.js
   const SW_KILL_SWITCH = `
 self.addEventListener("install", function () { self.skipWaiting(); });
@@ -5068,11 +5087,6 @@ self.addEventListener("activate", function (event) {
     res.setHeader("Content-Type", "application/javascript; charset=utf-8");
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
     res.send(SW_KILL_SWITCH);
-  });
-
-  app.get("/api/health", (_req, res) => {
-    res.setHeader("Cache-Control", "no-store");
-    res.json({ ok: true });
   });
 
   // Vite Dev Middleware or Static Production Serving
@@ -5304,7 +5318,9 @@ export class ErrorOverlay extends HTMLElement {}
   }
 }
 
-startServer().catch((err) => {
-  console.error("Failed to start server:", err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error("Failed to start server:", err);
+    process.exit(1);
+  });
+}

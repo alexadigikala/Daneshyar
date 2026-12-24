@@ -18,6 +18,26 @@ if (rootEl) {
 
 window.setTimeout(() => {
   try {
+    const tg = (
+      window as unknown as {
+        Telegram?: {
+          WebApp?: {
+            ready?: () => void;
+            expand?: () => void;
+            setHeaderColor?: (color: string) => void;
+          };
+        };
+      }
+    ).Telegram?.WebApp;
+    if (tg) {
+      tg.ready?.();
+      tg.expand?.();
+      tg.setHeaderColor?.("#0F4C81");
+    }
+  } catch {
+    // Ignore outside Telegram Mini App context
+  }
+  try {
     initAutoPWAUpdates();
   } catch (err) {
     console.warn("PWA init error:", err);
